@@ -1,4 +1,4 @@
-package com.example.magicback
+package com.bilal.magicback
 
 import android.app.Service
 import android.content.Intent
