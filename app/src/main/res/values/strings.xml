@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Back Button Pro</string>
+    <string name="accessibility_description">Floating back button to close popups and skip screens</string>
 </resources>
