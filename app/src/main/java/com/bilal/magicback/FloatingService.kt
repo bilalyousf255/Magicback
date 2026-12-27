@@ -35,7 +35,7 @@ class FloatingService : Service() {
         }
 
         params = WindowManager.LayoutParams(
-            160, 160,
+            75,75,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
