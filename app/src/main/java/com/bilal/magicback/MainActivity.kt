@@ -5,16 +5,34 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
+    private val handler = Handler(Looper.getMainLooper())
+    private lateinit var clock: TextView
+
+    private val tick = object : Runnable {
+        override fun run() {
+            val format = SimpleDateFormat("h:mm a   EEE, d MMM yyyy", Locale.ENGLISH)
+            clock.text = format.format(Date())
+            handler.postDelayed(this, 1000)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -27,6 +45,18 @@ class MainActivity : AppCompatActivity() {
             layoutParams = FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        clock = TextView(this).apply {
+            setBackgroundColor(Color.parseColor("#1B0A8F"))
+            setTextColor(Color.WHITE)
+            textSize = 15f
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(40, 0, 40, 0)
+            layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                (38 * resources.displayMetrics.density).toInt()
             )
         }
 
@@ -85,6 +115,17 @@ class MainActivity : AppCompatActivity() {
 
         root.addView(bg)
         root.addView(overlay)
+        root.addView(clock)
         setContentView(root)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handler.post(tick)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(tick)
     }
 }
