@@ -28,7 +28,7 @@ class FloatingService : Service() {
         button = Button(this)
         button.text = "◀"
         button.textSize = 16f
-        button.setTextColor(0xFFFFFFFF.toInt())
+        button.setTextColor(0xFF333333.toInt())
         button.gravity = Gravity.CENTER
         button.setPadding(0, 0, 0, 0)
         button.minWidth = 0
@@ -37,9 +37,9 @@ class FloatingService : Service() {
 
         val shape = GradientDrawable()
         shape.shape = GradientDrawable.OVAL
-        shape.setColor(0xFFFF6D00.toInt())
+        shape.setColor(0x66FFFFFF.toInt())
+        shape.setStroke(3, 0xAAFFFFFF.toInt())
         button.background = shape
-        button.alpha = 0.9f
 
         val params = WindowManager.LayoutParams(
             70,
