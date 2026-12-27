@@ -27,7 +27,7 @@ class FloatingService : Service() {
 
         button = Button(this)
         button.text = "◀"
-        button.textSize = 20f
+        button.textSize = 16f
         button.setTextColor(0xFFFFFFFF.toInt())
         button.gravity = Gravity.CENTER
         button.setPadding(0, 0, 0, 0)
@@ -42,8 +42,8 @@ class FloatingService : Service() {
         button.alpha = 0.9f
 
         val params = WindowManager.LayoutParams(
-            75,
-            75,
+            70,
+            70,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
