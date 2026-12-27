@@ -1,8 +1,7 @@
-package com.bilal.magicback
+package com.example.magicback
 
 import android.app.Service
 import android.content.Intent
-import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.os.IBinder
@@ -10,13 +9,15 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.WindowManager
 import android.widget.Button
-import android.widget.Toast
-import kotlin.math.abs
 
 class FloatingService : Service() {
+
     private lateinit var windowManager: WindowManager
     private lateinit var button: Button
-    private lateinit var params: WindowManager.LayoutParams
+    private var initialX = 0
+    private var initialY = 0
+    private var initialTouchX = 0f
+    private var initialTouchY = 0f
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -24,55 +25,55 @@ class FloatingService : Service() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
 
-        button = Button(this).apply {
-            text = "◀"
-            textSize = 20f
-            setTextColor(Color.WHITE)
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(Color.parseColor("#FF5722"))
-            }
-        }
+        button = Button(this)
+        button.text = "◀"
+        button.textSize = 20f
+        button.setTextColor(0xFFFFFFFF.toInt())
+        button.gravity = Gravity.CENTER
+        button.setPadding(0, 0, 0, 0)
+        button.minWidth = 0
+        button.minHeight = 0
+        button.includeFontPadding = false
 
-        params = WindowManager.LayoutParams(
-            75,75,
+        val shape = GradientDrawable()
+        shape.shape = GradientDrawable.OVAL
+        shape.setColor(0xFFFF6D00.toInt())
+        button.background = shape
+        button.alpha = 0.9f
+
+        val params = WindowManager.LayoutParams(
+            75,
+            75,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
-        ).apply {
-            gravity = Gravity.TOP or Gravity.START
-            x = 0
-            y = 400
-        }
-
-        var startX = 0
-        var startY = 0
-        var touchX = 0f
-        var touchY = 0f
+        )
+        params.gravity = Gravity.TOP or Gravity.START
+        params.x = 0
+        params.y = 400
 
         button.setOnTouchListener { _, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    startX = params.x
-                    startY = params.y
-                    touchX = event.rawX
-                    touchY = event.rawY
+                    initialX = params.x
+                    initialY = params.y
+                    initialTouchX = event.rawX
+                    initialTouchY = event.rawY
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    params.x = startX + (event.rawX - touchX).toInt()
-                    params.y = startY + (event.rawY - touchY).toInt()
+                    params.x = initialX + (event.rawX - initialTouchX).toInt()
+                    params.y = initialY + (event.rawY - initialTouchY).toInt()
                     windowManager.updateViewLayout(button, params)
                     true
                 }
                 MotionEvent.ACTION_UP -> {
-                    val dx = abs(event.rawX - touchX)
-                    val dy = abs(event.rawY - touchY)
+                    val dx = kotlin.math.abs(event.rawX - initialTouchX)
+                    val dy = kotlin.math.abs(event.rawY - initialTouchY)
                     if (dx < 10 && dy < 10) {
-                        val ok = BackService.instance?.performBack() ?: false
-                        if (!ok) {
-                            Toast.makeText(this, "Pehle Accessibility ON karo: Settings > Accessibility > Magicback", Toast.LENGTH_LONG).show()
-                        }
+                        val intent = Intent(this, BackService::class.java)
+                        intent.action = "DO_BACK"
+                        startService(intent)
                     }
                     true
                 }
@@ -80,17 +81,13 @@ class FloatingService : Service() {
             }
         }
 
-        button.setOnLongClickListener {
-            stopSelf()
-            true
-        }
-
         windowManager.addView(button, params)
-        Toast.makeText(this, "Magicback ON - Button ko drag karo, dabao to Back, long press to band", Toast.LENGTH_LONG).show()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        if (::button.isInitialized) windowManager.removeView(button)
+        if (::button.isInitialized) {
+            windowManager.removeView(button)
+        }
     }
 }
