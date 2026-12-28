@@ -74,10 +74,10 @@ class FloatingService : Service() {
                     val dx = kotlin.math.abs(event.rawX - initialTouchX)
                     val dy = kotlin.math.abs(event.rawY - initialTouchY)
                     if (dx < 10 && dy < 10) {
-                        val intent = Intent(this, BackService::class.java)
-                        intent.action = "DO_BACK"
-                        startService(intent)
+                        BackService.instance?.performBack()
                     }
+                        
+                    
                     true
                 }
                 else -> false
