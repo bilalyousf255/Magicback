@@ -109,7 +109,7 @@ WindowInsetsControllerCompat(window, window.decorView).apply {
             }
         }
     }
-        
+        }      
 
         val overlay = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
