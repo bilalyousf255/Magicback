@@ -1,5 +1,5 @@
 package com.bilal.magicback
-
+import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -139,5 +139,23 @@ WindowInsetsControllerCompat(window, window.decorView).apply {
     override fun onPause() {
         super.onPause()
         handler.removeCallbacks(tick)
+    }    private fun isAccessibilityOn(): Boolean {
+        val s = Settings.Secure.getString(
+            contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ) ?: return false
+        return s.contains(packageName)
+    }
+
+     
+        private fun showAccessSteps() {
+        AlertDialog.Builder(this)
+            .setTitle("ایک آخری قدم")
+            .setMessage("1۔ اگلی اسکرین پر Installed apps کھولو\n2۔ Magic Back چنو\n3۔ اوپر والا بٹن آن کرو\n4۔ Allow دباؤ\n5۔ واپس آ کر Start دباؤ")
+            .setPositiveButton("کھولو") { _, _ ->
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+            .setNegativeButton("بعد میں", null)
+            .show()
     }
 }
