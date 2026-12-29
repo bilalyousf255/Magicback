@@ -74,7 +74,8 @@ class FloatingService : Service() {
                     val dx = kotlin.math.abs(event.rawX - initialTouchX)
                     val dy = kotlin.math.abs(event.rawY - initialTouchY)
                     if (dx < 10 && dy < 10) { button.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP, android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING)
-button.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+val tg = android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC, 100)
+tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP, 80)
                         BackService.instance?.performBack()
                     }
                         
