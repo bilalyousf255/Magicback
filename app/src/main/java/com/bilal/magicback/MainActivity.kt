@@ -98,15 +98,18 @@ WindowInsetsControllerCompat(window, window.decorView).apply {
         }
 
         val btnStart = invisibleButton().apply {
-            setOnClickListener {
-                if (Settings.canDrawOverlays(this@MainActivity)) {
-                    startService(Intent(this@MainActivity, FloatingService::class.java))
-                    finish()
-                } else {
-                    btnPermission.performClick()
-                }
+    setOnClickListener {
+        when {
+            !Settings.canDrawOverlays(this@MainActivity) ->
+                btnPermission.performClick()
+            !isAccessibilityOn() -> showAccessSteps()
+            else -> {
+                startService(Intent(this@MainActivity, FloatingService::class.java))
+                finish()
             }
         }
+    }
+        
 
         val overlay = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
